@@ -10,6 +10,22 @@ In this setup, I use a fixed 2D array to create a board grid, with each cell ass
 
 This program will require 3 header files (Input.h, Player.h, and TicTacToe.h) instead of writing all functions in the main file. With these changes, I can shorten the main file and debug other files separately. Input.h handles simple user inputs. Player.h will only relate to player definition. TicTacToe.h will only relate to board definition. The main file, on the other hand, focuses on game rules. In practice, separating the code lines into different header files prevents users from copying the entire program. Like building a vehicle, you cannot drive it if one component is missing, and in coding, you can only run a program when you have all required header files.
 
+# Program Components
+## A. Input.h
+| Variables / Functions                 | Purposes                                                                                |
+| ------------------------------------- | --------------------------------------------------------------------------------------- |
+| char get_symbol(string input)         | Extract and return the first input.                                                     |
+| int get_int(int number, string input) | Extract the digits inside the input number to create an integer.                        |
+
+## B. Player.h
+The struct "Player" defines player information and includes functions to set and view the player's own information.
+| Variables / Functions | Purposes                                                                                                     |
+| --------------------- | ------------------------------------------------------------------------------------------------------------ |
+| char symbol           | Store the player's symbol. By default, it's empty.                                                           |
+| int score             | Store the player's score. By default, it's zero.                                                             |
+| void set()            | Use a do-while loop to ask both players to enter their player’s symbol correctly if it’s  “#” or whitespace. |
+| void info()           | Review the player’s score when it is triggered.                                                              |
+
 # Limitation
 First, both players must share a single screen to input data and interact because it’s written entirely in C++ and can only output data to a terminal. In addition, it can crash, display output incorrectly, or accidentally trigger an infinite loop during gameplay if you enter a random string with multiple whitespace characters between characters to assign your symbol, or enter a row or column index, because it cannot handle those unexpected inputs. Another note is that many online compilers (such as OnlineGDB, Programiz, etc.) might receive input slowly, making the program output display incorrectly even with correct inputs.
 
