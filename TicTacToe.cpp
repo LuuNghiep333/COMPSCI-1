@@ -40,7 +40,7 @@ int main() {
             player2nd.info();
             cout << "\n-- Let's Do Another Round? --" << endl;
             cout << "Press \" # \" to Continue: ";
-            cin >> currentSymbol;
+            currentSymbol = get_symbol(currentSymbol);
             if (currentSymbol == '#') {
                 curentMoves = 0;
                 currentBoard.reset(true);
